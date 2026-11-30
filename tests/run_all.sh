@@ -4,7 +4,7 @@
 # into a throw-away cache under /tmp (never into an image layer: this script is meant for "docker run --rm").
 set -u
 export HF_HOME=${HF_HOME:-/tmp/hf} HF_HUB_DISABLE_TELEMETRY=1 HF_HUB_DOWNLOAD_TIMEOUT=120 CUDA_VISIBLE_DEVICES=""
-export OMP_NUM_THREADS=${OMP_NUM_THREADS:-4} TOKENIZERS_PARALLELISM=false
+export OMP_NUM_THREADS=${OMP_NUM_THREADS:-4}
 D=$(cd "$(dirname "$0")" && pwd)
 fail=0
 run() {  # run <env> <script>
