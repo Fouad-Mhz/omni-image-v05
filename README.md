@@ -1,7 +1,7 @@
 # omni-v05 image
 
-Docker image with Python 3.12 and torch 2.7.1 (CUDA 12.8) plus five virtual environments
-(`main`, `tabpfn`, `kumo`, `serie-a`, `serie-b`) that share a single torch installation.
+Docker image with Python 3.12 and torch 2.7.1 (CUDA 12.8) plus six virtual environments
+(`main`, `tabpfn`, `kumo`, `serie-a`, `serie-b`, `tabpfn35`) that share a single torch installation.
 
 - `Dockerfile`: base image pinned by digest, system packages, shared base, one venv per family.
 - `locks/`: fully pinned requirement lists with sha256 hashes (`LOCK_base.txt` is installed once; the others add only what is missing).

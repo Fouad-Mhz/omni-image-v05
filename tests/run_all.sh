@@ -20,5 +20,6 @@ run tabpfn t_tabpfn.py
 run kumo t_kumo.py
 run serie-a t_serie_a.py
 run serie-b t_serie_b.py
+run tabpfn35 t_tabpfn35.py
 if [ "$fail" = 0 ]; then echo "ALL_TESTS_PASS"; else echo "SOME_TESTS_FAILED"; fi
 exit $fail

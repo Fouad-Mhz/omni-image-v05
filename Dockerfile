@@ -5,7 +5,7 @@ FROM --platform=linux/amd64 ${BASE_IMAGE}
 
 ARG SOURCE_REPO=""
 LABEL org.opencontainers.image.source="${SOURCE_REPO}" \
-      org.opencontainers.image.description="Python 3.12 + torch 2.7.1 cu128, five virtualenvs sharing one torch"
+      org.opencontainers.image.description="Python 3.12 + torch 2.7.1 cu128, six virtualenvs sharing one torch"
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONDONTWRITEBYTECODE=1 \
@@ -21,7 +21,7 @@ RUN apt-get update \
  && dpkg-query -W -f='${Package}\t${Version}\n' > /opt/v05/info/DPKG.tsv \
  && python3 --version > /opt/v05/info/PYTHON_VERSION.txt
 
-# Shared base: torch + CUDA wheels + pure-Python deps common to all five virtualenvs, installed ONCE
+# Shared base: torch + CUDA wheels + pure-Python deps common to all six virtualenvs, installed ONCE
 # into /opt/v05/base (a plain venv used only as an install location). Every virtualenv reaches it through a .pth file.
 COPY locks/LOCK_base.txt /opt/v05/locks/LOCK_base.txt
 RUN python3 -m venv /opt/v05/base \
@@ -37,6 +37,8 @@ RUN /opt/v05/tools/build_venv.sh tabpfn
 RUN /opt/v05/tools/build_venv.sh kumo
 RUN /opt/v05/tools/build_venv.sh serie-a
 RUN /opt/v05/tools/build_venv.sh serie-b
+# TabPFN 3.5 (study only: non-commercial model licence). Weights are NOT in the image (public image); the launcher downloads them on the instance.
+RUN /opt/v05/tools/build_venv.sh tabpfn35
 
 # Compatibility link (old path venv/bin) and checks: one torch, shared by every environment.
 RUN ln -s venvs/main /opt/v05/venv \

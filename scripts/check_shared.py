@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 BASE = "/opt/v05/base/lib/python3.12/site-packages"
-ENVS = ["main", "tabpfn", "kumo", "serie-a", "serie-b"]
+ENVS = ["main", "tabpfn", "kumo", "serie-a", "serie-b", "tabpfn35"]
 bad = []
 for n in ENVS:
     py = "/opt/v05/venvs/%s/bin/python" % n
