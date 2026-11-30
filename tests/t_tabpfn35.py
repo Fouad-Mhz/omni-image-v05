@@ -1,7 +1,7 @@
 """TabPFN 3.5 classifier (tabpfn 10.3.0) from a LOCAL weight file, same call as the runner (modeles_tab.tabpfn), on generated data (CPU).
 Weights: public hub, pinned revision and sha256, into HF_HOME (/tmp); never stored in the image. Study only (non-commercial licence)."""
 import hashlib
-import os
+from os import environ
 
 import numpy as np
 from huggingface_hub import hf_hub_download
@@ -12,7 +12,7 @@ with open(ck, "rb") as f:
     for b in iter(lambda: f.read(1 << 24), b""):
         h.update(b)
 assert h.hexdigest() == "ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3", h.hexdigest()
-os.environ["HF_HUB_OFFLINE"] = "1"
+environ["HF_HUB_OFFLINE"] = "1"
 from tabpfn import TabPFNClassifier  # noqa: E402
 
 rng = np.random.default_rng(0)
