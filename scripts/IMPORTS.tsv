@@ -1,6 +1,6 @@
 main	numpy pandas pyarrow scipy sklearn xgboost lightgbm torch
 tabpfn	torch tabpfn sklearn
 kumo	torch numpy safetensors huggingface_hub sdm
-serie-a	torch timesfm timesfm3 einops safetensors huggingface_hub pandas
-serie-b	torch transformers chronos accelerate t0 t0.torch rotary_embedding_torch pandas
+serie-a	torch timesfm timesfm3 einops safetensors huggingface_hub pandas pyarrow
+serie-b	torch transformers chronos accelerate t0 t0.torch rotary_embedding_torch pandas pyarrow
 tabpfn35	torch tabpfn sklearn pyarrow
